@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circle Clicker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="ui">
+    <div id="stats">
+      <span id="coin-display">🪙 <span id="coins">0</span></span>
+      <span id="score-display">撃破: <span id="kills">0</span></span>
+    </div>
+    <div id="shop-btn-wrap">
+      <button id="shop-btn">ショップ</button>
+    </div>
+  </div>
+
+  <canvas id="game-canvas"></canvas>
+
+  <div id="shop-modal" class="hidden">
+    <div id="shop-content">
+      <h2>ショップ</h2>
+      <div id="shop-items"></div>
+      <button id="shop-close">閉じる</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
