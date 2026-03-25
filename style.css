@@ -27,17 +27,64 @@ body {
   justify-content: space-between;
   padding: 0 16px;
   z-index: 10;
+  gap: 12px;
 }
 
 #stats {
   display: flex;
-  gap: 24px;
-  font-size: 18px;
+  gap: 20px;
+  font-size: 17px;
   font-weight: 600;
+  flex-shrink: 0;
 }
 
 #coin-display { color: #ffd700; }
 #score-display { color: #aaa; }
+#slot-display  { color: #7ec8e3; font-size: 14px; }
+
+/* Combo display — center of header */
+#combo-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#combo-display {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: color 0.2s, border-color 0.2s, text-shadow 0.2s;
+  white-space: nowrap;
+}
+#combo-display.hidden { display: none; }
+
+/* Combo tier colors */
+#combo-display.tier1 { color: #fbbf24; border-color: #fbbf2455; text-shadow: 0 0 8px #fbbf2488; }
+#combo-display.tier2 { color: #f97316; border-color: #f9731655; text-shadow: 0 0 10px #f9731688; }
+#combo-display.tier3 { color: #ef4444; border-color: #ef444455; text-shadow: 0 0 12px #ef444488; }
+#combo-display.tier4 { color: #a855f7; border-color: #a855f755; text-shadow: 0 0 16px #a855f7aa; }
+
+#combo-mult {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-left: 4px;
+}
+
+#combo-display.bump {
+  animation: comboBump 0.2s ease-out;
+}
+@keyframes comboBump {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+#shop-btn-wrap { flex-shrink: 0; }
 
 #shop-btn {
   background: linear-gradient(135deg, #6c47ff, #a855f7);
@@ -78,6 +125,8 @@ body {
   padding: 28px;
   min-width: 340px;
   max-width: 90vw;
+  max-height: 85vh;
+  overflow-y: auto;
 }
 #shop-content h2 {
   text-align: center;
@@ -168,4 +217,19 @@ body {
   text-shadow: 0 0 10px #ffd700;
   animation: popupAnim 1s ease-out forwards;
   z-index: 50;
+}
+
+/* Auto-click visual pulse on enemy */
+.auto-click-ring {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 3px solid #48dbfb;
+  opacity: 0.9;
+  animation: ringAnim 0.4s ease-out forwards;
+  z-index: 40;
+}
+@keyframes ringAnim {
+  0%   { opacity: 0.9; transform: scale(0.6); }
+  100% { opacity: 0;   transform: scale(1.5); }
 }
